@@ -20,12 +20,13 @@ const { Content } = await render(entry);
 const dateFormatter = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 const wordCount = (entry.body ?? '').trim().split(/\s+/).length;
 const readingTime = Math.ceil(wordCount / 200);
+const currentYear = new Date().getFullYear();
 ---
 
-<Layout title={`The Journal - Jan Rosell`} description={summary}>
+<Layout title={`${title} - Jan Rosell`} description={summary} type="article">
 	<div class="reading-progress-bar" id="readingProgress"></div>
 
-	<PageNav items={['home', 'theme', 'terminal']} />
+	<PageNav items={['home', 'terminal']} />
 
 	<div class="post-container">
 		<article class="post-content">
@@ -44,6 +45,10 @@ const readingTime = Math.ceil(wordCount / 200);
 			</div>
 		</article>
 	</div>
+
+	<footer class="site-footer">
+		<p>&copy; {currentYear} Jan Rosell. All rights reserved.</p>
+	</footer>
 
 	<script type="application/ld+json" is:inline set:html={JSON.stringify({
 		'@context': 'https://schema.org',
@@ -82,15 +87,7 @@ const readingTime = Math.ceil(wordCount / 200);
 	.post-container {
 		max-width: 720px;
 		margin: 0 auto;
-		padding: 2rem;
-		padding-top: 5rem;
-		padding-bottom: 5rem;
-	}
-
-	@media (max-width: 576px) {
-		.post-container {
-			padding-top: 4rem;
-		}
+		padding: 6rem var(--section-pad-x) 4rem;
 	}
 
 	.back-to-blog {
@@ -115,9 +112,10 @@ const readingTime = Math.ceil(wordCount / 200);
 
 	.post-title {
 		font-family: var(--font-display);
-		font-size: clamp(2.2rem, 7vw, 3.5rem);
+		font-size: clamp(1.9rem, 4.2vw, 3.1rem);
 		font-weight: 400;
 		line-height: 1.1;
+		text-wrap: balance;
 		margin-bottom: 1rem;
 	}
 

@@ -18,14 +18,14 @@ const currentYear = new Date().getFullYear();
 
 <Layout
 	title="The Journal - Jan Rosell"
-	description="The Prompt: A collection of articles and thoughts by Jan Rosell on software development, technology, and career."
+	description="The Journal: A collection of articles and thoughts by Jan Rosell on software development, technology, and career."
 >
-	<PageNav items={['home', 'theme', 'terminal']} />
+	<PageNav items={['home', 'terminal']} />
 
 	<div class="blog-container">
 		<header class="blog-header">
 			<div class="blog-main-title-wrapper">
-				<h1 class="blog-main-title">The Journal</h1>
+				<h1 class="section-title blog-main-title">The Journal</h1>
 				{posts.length > 0 && (
 					<p class="post-count">{posts.length} post{posts.length !== 1 ? 's' : ''}, more coming soon...</p>
 				)}
@@ -56,30 +56,27 @@ const currentYear = new Date().getFullYear();
 			}
 		</main>
 
-		<footer class="site-footer">
-			<p>&copy; {currentYear} Jan Rosell. All rights reserved.</p>
-		</footer>
 	</div>
+
+	<footer class="site-footer">
+		<p>&copy; {currentYear} Jan Rosell. All rights reserved.</p>
+	</footer>
 </Layout>
 
 <style>
 	.blog-container {
-		max-width: 800px;
+		max-width: var(--section-max);
 		margin: 0 auto;
-		padding: 2rem;
-		padding-top: 4rem;
+		padding: 6rem var(--section-pad-x) 0;
 	}
 
 	.blog-header {
-		text-align: center;
-		margin-bottom: 4rem;
+		text-align: left;
+		margin-bottom: var(--title-gap);
 	}
 
 	.blog-main-title {
-		font-family: var(--font-display);
-		font-size: clamp(2.5rem, 8vw, 4rem);
-		font-weight: 400;
-		color: var(--text-primary);
+		margin-bottom: 0;
 	}
 
 	.blog-main-title::after {
@@ -98,7 +95,7 @@ const currentYear = new Date().getFullYear();
 		font-family: var(--font-mono);
 		font-size: 0.9rem;
 		color: var(--text-secondary);
-		margin-top: 0.5rem;
+		margin-top: 0.75rem;
 	}
 
 	.blog-subtitle {
@@ -109,6 +106,27 @@ const currentYear = new Date().getFullYear();
 		margin-top: 0.5rem;
 	}
 
+	.post-list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--grid-gap);
+	}
+
+	@media (min-width: 768px) {
+		.post-list {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		/* Latest post leads, spanning the full width */
+		.post-card-link:first-child {
+			grid-column: 1 / -1;
+		}
+
+		.post-card-link:first-child .post-card-title {
+			font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+		}
+	}
+
 	.post-card-link {
 		text-decoration: none;
 		color: inherit;
@@ -117,7 +135,9 @@ const currentYear = new Date().getFullYear();
 
 	.post-card {
 		padding: 1.5rem 1.4rem;
-		margin-bottom: 1.5rem;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
 	}
 
 	@media (min-width: 768px) {
@@ -140,7 +160,7 @@ const currentYear = new Date().getFullYear();
 		font-family: var(--font-body);
 		color: var(--text-secondary);
 		line-height: 1.6;
-		margin-bottom: 1rem;
+		margin-bottom: 1.25rem;
 	}
 
 	.post-card-footer {
@@ -150,7 +170,7 @@ const currentYear = new Date().getFullYear();
 		font-family: var(--font-mono);
 		font-size: 0.85rem;
 		color: var(--text-secondary);
-		margin-top: 1rem;
+		margin-top: auto;
 		flex-wrap: wrap;
 		gap: 0.5rem;
 	}
@@ -168,17 +188,6 @@ const currentYear = new Date().getFullYear();
 	.no-posts-message {
 		text-align: center;
 		color: var(--text-secondary);
-	}
-
-	.site-footer {
-		text-align: center;
-		margin-top: 5rem;
-		padding-top: 2rem;
-		border-top: 1px solid var(--accent-line-code);
-		color: var(--text-secondary);
-		font-family: var(--font-mono);
-		font-size: 0.85rem;
-		letter-spacing: 0.03em;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

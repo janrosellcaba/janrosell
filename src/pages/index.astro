@@ -42,12 +42,23 @@ const projects = [
 		icon: `<svg ${iconStroke}><path d="M13 2 4.5 14h7.1L9.2 22 19.5 8.8h-7.2L13 2Z" /></svg>`,
 	},
 	{
+		slug: 'notes',
+		featured: false,
+		name: 'Notes',
+		url: 'https://notes.janrosell.com',
+		tagline: 'Notes, tasks & meetings, synced',
+		description:
+			'One workspace for notes, tasks and meetings — transcriptions included — with calendars kept in sync.',
+		icon: `<svg ${iconStroke}><rect x="4.5" y="3.5" width="15" height="17" rx="2.5" /><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" /></svg>`,
+	},
+	{
 		slug: 'canina',
 		featured: false,
 		name: 'Solución Canina',
 		url: 'https://www.solucioncanina.es',
-		tagline: 'Behaviour, education, wellbeing',
-		description: 'Canine behaviour and education — a living knowledge base for dog professionals and owners.',
+		tagline: 'Products, calculators & guides for sick dogs',
+		description:
+				'Editorial catalogue of dog products organised by health problem, with calculators and in-depth guides.',
 		icon: `<svg ${iconStroke}><circle cx="9.35" cy="6.9" r="1.3" /><circle cx="14.65" cy="6.9" r="1.3" /><circle cx="5.85" cy="10.3" r="1.15" /><circle cx="18.15" cy="10.3" r="1.15" /><ellipse cx="12" cy="16.5" rx="3.5" ry="2.75" /></svg>`,
 	},
 ];
@@ -119,10 +130,6 @@ const jsonLd = {
 		<button class="nav-button nav-toggle" id="navToggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="navOverlay">
 			<span class="nav-toggle-icon"></span>
 		</button>
-		<button class="nav-button theme-toggle" aria-label="Change theme">
-			<span class="material-symbols-outlined icon-sun">light_mode</span>
-			<span class="material-symbols-outlined icon-moon">dark_mode</span>
-		</button>
 		<a href="/terminal" class="nav-button terminal-toggle" aria-label="Open Terminal">
 			<span class="material-symbols-outlined">terminal</span>
 		</a>
@@ -166,8 +173,8 @@ const jsonLd = {
 		</section>
 
 		<section class="content-section" id="about-me">
-			<div class="content-wrapper">
-				<h2 class="about-me-heading reveal-on-scroll">{home.about.heading}</h2>
+			<div class="section-inner">
+				<h2 class="section-title about-title reveal-on-scroll">{home.about.heading}</h2>
 				<div class="about-me-text reveal-on-scroll">
 					<p set:html={home.about.paragraph1} />
 					<p>
@@ -179,17 +186,13 @@ const jsonLd = {
 		</section>
 
 		<section class="content-section" id="technologies">
-			<div class="technologies-container">
-				<div class="technologies-main-title-container">
-					<h2 class="technologies-main-title reveal-on-scroll">{home.technologies.heading}</h2>
-					<p class="technologies-subtitle reveal-on-scroll">
-						{home.technologies.subtitle}
-					</p>
-				</div>
+			<div class="section-inner">
+				<h2 class="section-title technologies-title reveal-on-scroll">{home.technologies.heading}</h2>
+				<p class="section-lede reveal-on-scroll">{home.technologies.subtitle}</p>
 				<div class="skills-grid-tech">
 					{
-						home.technologies.categories.map((cat) => (
-							<div class="skill-category-card surface-card reveal-on-scroll">
+						home.technologies.categories.map((cat, index) => (
+							<div class="skill-category-card surface-card reveal-on-scroll" style={`--reveal-delay: ${index * 0.1}s`}>
 								<h3>{cat.title}</h3>
 								<ul>
 									{cat.skills.map((skill) => <li>{skill}</li>)}
@@ -202,8 +205,9 @@ const jsonLd = {
 		</section>
 
 		<section class="content-section" id="experience-education">
-			<h2 class="experience-education-title reveal-on-scroll">{home.experienceSection.heading}</h2>
-			<div class="experience-education-grid">
+			<div class="section-inner">
+				<h2 class="section-title reveal-on-scroll" set:html={home.experienceSection.heading.replaceAll('_', '_<wbr>')} />
+				<div class="experience-education-grid">
 				{
 					experience.map((item, index) => (
 						<div class="experience-item surface-card reveal-on-scroll" style={`--reveal-delay: ${index * 0.1}s`}>
@@ -217,15 +221,13 @@ const jsonLd = {
 						</div>
 					))
 				}
+				</div>
 			</div>
 		</section>
 
 		<section class="content-section" id="projects">
-			<div class="projects-wrapper">
-				<h2 class="projects-title reveal-on-scroll">
-					<span>Projects_&_</span>
-					<span>Ecosystem</span>
-				</h2>
+			<div class="section-inner">
+				<h2 class="section-title reveal-on-scroll">Projects_&_<wbr />Ecosystem</h2>
 
 				<a
 					class="project-card surface-card is-featured reveal-on-scroll"
@@ -233,7 +235,7 @@ const jsonLd = {
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					<div class="project-symbol" aria-hidden="true" set:html={featuredProject.icon} />
+					<div class="project-symbol icon-box" aria-hidden="true" set:html={featuredProject.icon} />
 					<div class="project-copy">
 						<p class="project-kicker">Hero project</p>
 						<h3>{featuredProject.name}</h3>
@@ -241,6 +243,7 @@ const jsonLd = {
 						<p class="project-description">{featuredProject.description}</p>
 						<span class="project-url">{displayUrl(featuredProject.url)} ↗</span>
 					</div>
+					<span class="project-arrow" aria-hidden="true">↗</span>
 				</a>
 
 				<div class="project-grid">
@@ -253,7 +256,7 @@ const jsonLd = {
 								rel="noopener noreferrer"
 								style={`--reveal-delay: ${index * 0.1}s`}
 							>
-								<div class="project-symbol" aria-hidden="true" set:html={project.icon} />
+								<div class="project-symbol icon-box" aria-hidden="true" set:html={project.icon} />
 								<div class="project-copy">
 									<h3>{project.name}</h3>
 									<p class="project-tagline">{project.tagline}</p>
@@ -267,33 +270,35 @@ const jsonLd = {
 		</section>
 
 		<section class="content-section" id="contact">
-			<h2 class="contact-heading reveal-on-scroll" set:html={home.contact.heading.replace('\n', '<br />')} />
-			<p class="contact-subheading reveal-on-scroll">
-				{home.contact.subheading}
-			</p>
+			<div class="section-inner">
+				<h2 class="section-title reveal-on-scroll" set:html={home.contact.heading.replace('\n', ' ')} />
+				<p class="section-lede reveal-on-scroll">{home.contact.subheading}</p>
 
-			<div class="contact-bento">
-				{
-					contactTiles.map((tile, index) => (
-						<a
-							class:list={['contact-tile', 'surface-card', 'reveal-on-scroll', { 'is-wide': tile.wide }]}
-							href={tile.href}
-							target={tile.external ? '_blank' : undefined}
-							rel={tile.external ? 'noopener noreferrer' : undefined}
-							style={`--reveal-delay: ${index * 0.08}s`}
-						>
-							<span class="contact-tile-icon" aria-hidden="true" set:html={tile.icon} />
-							<div class="contact-tile-copy">
-								<h3>{tile.label}</h3>
-								<span class="contact-handle">{tile.handle}</span>
-							</div>
-							<span class="contact-tile-arrow" aria-hidden="true">↗</span>
-						</a>
-					))
-				}
+				<div class="contact-layout">
+					<div class="contact-bento">
+						{
+							contactTiles.map((tile, index) => (
+								<a
+									class="contact-tile surface-card reveal-on-scroll"
+									href={tile.href}
+									target={tile.external ? '_blank' : undefined}
+									rel={tile.external ? 'noopener noreferrer' : undefined}
+									style={`--reveal-delay: ${index * 0.08}s`}
+								>
+									<span class="icon-box" aria-hidden="true" set:html={tile.icon} />
+									<div class="contact-tile-copy">
+										<h3>{tile.label}</h3>
+										<span class="contact-handle">{tile.handle}</span>
+									</div>
+									<span class="contact-tile-arrow" aria-hidden="true">↗</span>
+								</a>
+							))
+						}
+					</div>
+
+					<ContactForm email={home.contact.email} />
+				</div>
 			</div>
-
-			<ContactForm email={home.contact.email} />
 		</section>
 	</main>
 
@@ -339,87 +344,12 @@ const jsonLd = {
 </script>
 
 <style>
-	/* --- Navigation --- */
-	.nav-controls {
-		position: fixed;
-		top: 1.5rem;
-		right: 1.5rem;
-		z-index: 1001;
-		display: flex;
-		gap: 0.6rem;
-		align-items: center;
-		flex-direction: row-reverse;
-	}
-
-	@media (min-width: 768px) {
-		.nav-controls {
-			top: 2.2rem;
-			right: 2.2rem;
-			gap: 0.8rem;
-		}
-	}
-
-	.nav-button {
-		background: none;
-		border: none;
-		padding: 0.4rem;
-		color: var(--text-primary);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		text-decoration: none;
-		font-family: inherit;
-		border-radius: 8px;
-		transition:
-			color 0.3s ease,
-			background-color 0.3s ease,
-			filter 0.3s ease;
-	}
-
-	.nav-button .material-symbols-outlined {
-		font-size: 22px;
-		vertical-align: middle;
-	}
-
-	.nav-button:hover {
-		color: var(--text-primary);
-		background: color-mix(in srgb, var(--text-primary) 6%, transparent);
-	}
-
+	/* --- Navigation (shared pill styles live in global.css) --- */
 	.nav-controls.menu-open .nav-toggle:hover .nav-toggle-icon,
 	.nav-button:hover .nav-toggle-icon,
 	.nav-button:hover .nav-toggle-icon::before,
 	.nav-button:hover .nav-toggle-icon::after {
 		background-color: var(--text-primary);
-	}
-
-	@media (min-width: 768px) {
-		.nav-button {
-			padding: 0.5rem;
-		}
-		.nav-button .material-symbols-outlined {
-			font-size: 24px;
-		}
-	}
-
-	.blog-link {
-		font-family: var(--font-mono);
-		font-weight: 500;
-		font-size: 0.9rem;
-		text-decoration: underline;
-		text-underline-offset: 3px;
-		text-decoration-thickness: 1px;
-		color: var(--text-secondary);
-	}
-
-	.blog-link:hover {
-		color: var(--text-primary) !important;
-	}
-
-	@media (min-width: 768px) {
-		.blog-link {
-			font-size: 1rem;
-		}
 	}
 
 	.nav-toggle-icon {
@@ -569,14 +499,12 @@ const jsonLd = {
 		transform: translateX(0);
 	}
 
-	/* --- Main sections --- */
+	/* --- Main sections (shared rhythm) --- */
 	.content-section {
-		--section-bg: var(--bg-main);
-		min-height: 100vh;
-		padding: 15vh 5vw;
+		padding: var(--section-pad-y) var(--section-pad-x);
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
+		justify-content: flex-start;
 		position: relative;
 		z-index: 1;
 		overflow: visible;
@@ -588,10 +516,13 @@ const jsonLd = {
 		z-index: 1;
 	}
 
-	@media (min-width: 768px) {
-		.content-section {
-			padding: 12vh 5vw;
-		}
+	/* Hero keeps the full-screen, vertically centred layout */
+	#intro {
+		min-height: 100vh;
+		justify-content: center;
+		padding-top: 15vh;
+		padding-bottom: 15vh;
+		padding-left: max(var(--section-pad-x), calc((100vw - var(--section-max)) / 2));
 	}
 
 	/* --- Hero / intro --- */
@@ -674,19 +605,6 @@ const jsonLd = {
 		filter: blur(32px);
 		opacity: 0;
 		animation: sweep-pass 68s ease-in-out infinite;
-	}
-
-	html:not(.dark-theme) .atmosphere-veil {
-		opacity: 0.22;
-	}
-
-	html:not(.dark-theme) .atmosphere-aurora {
-		opacity: 0.18;
-	}
-
-	html:not(.dark-theme) .atmosphere-aurora.is-b,
-	html:not(.dark-theme) .atmosphere-aurora.is-c {
-		opacity: 0.12;
 	}
 
 	@keyframes veil-turn {
@@ -854,7 +772,6 @@ const jsonLd = {
 		left: 50%;
 		z-index: 10;
 		opacity: 0;
-		cursor: default;
 		transform: translateX(-50%);
 	}
 
@@ -875,7 +792,6 @@ const jsonLd = {
 		color: var(--text-highlight-blue);
 		animation: bounceArrow 2.5s infinite cubic-bezier(0.5, 0.05, 0.5, 0.95);
 		opacity: 0.7;
-		cursor: default;
 		transition:
 			opacity 0.15s ease,
 			transform 0.15s ease;
@@ -910,40 +826,13 @@ const jsonLd = {
 	}
 
 	/* --- About me --- */
-	#about-me {
-		--section-bg: var(--bg-main);
-	}
-
-	#about-me .content-wrapper {
-		max-width: 800px;
-		margin: 0 auto;
-		position: relative;
-		z-index: 1;
-	}
-
-	.about-me-heading {
-		font-family: var(--font-display);
-		font-size: clamp(2rem, 7vw, 4rem);
-		font-weight: 400;
-		color: var(--text-primary);
-		margin-bottom: 1.15rem;
-		line-height: 1.1;
-	}
-
-	@media (min-width: 768px) {
-		.about-me-heading {
-			font-size: clamp(2.5rem, 5.5vw, 4rem);
-			margin-bottom: 1.35rem;
-			line-height: 1.15;
-		}
-	}
-
-	.about-me-heading::after {
+	.about-title::after {
 		content: ';';
 		color: var(--text-highlight-blue);
 	}
 
 	.about-me-text {
+		max-width: 62rem;
 		font-size: clamp(0.95rem, 3.8vw, 1.25rem);
 		line-height: 1.7;
 		color: var(--text-primary);
@@ -961,10 +850,8 @@ const jsonLd = {
 		margin-bottom: 1.2em;
 	}
 
-	@media (min-width: 768px) {
-		.about-me-text p {
-			margin-bottom: 1.5em;
-		}
+	.about-me-text p:last-child {
+		margin-bottom: 0;
 	}
 
 	.about-me-text strong {
@@ -986,107 +873,45 @@ const jsonLd = {
 	}
 
 	/* --- Technologies --- */
-	#technologies {
-		--section-bg: var(--bg-main);
-	}
-
-	.technologies-main-title-container {
-		text-align: center;
-		margin-bottom: 3rem;
-		position: relative;
-	}
-
-	@media (min-width: 768px) {
-		.technologies-main-title-container {
-			margin-bottom: 4rem;
-		}
-	}
-
-	.technologies-main-title {
-		font-family: var(--font-display);
-		font-size: clamp(2.5rem, 8vw, 5.5rem);
-		font-weight: 400;
-		line-height: 1;
-		text-transform: uppercase;
-		margin-bottom: 0.5rem;
-		display: inline-flex;
-		white-space: normal;
-		color: var(--text-primary);
-		justify-content: center;
-		align-items: center;
-	}
-
-	@media (min-width: 576px) {
-		.technologies-main-title {
-			white-space: nowrap;
-		}
-	}
-
-	.technologies-main-title::before {
+	.technologies-title::before {
 		content: '{ ';
 		color: var(--text-highlight-blue);
 	}
-	.technologies-main-title::after {
+	.technologies-title::after {
 		content: ' }';
 		color: var(--text-highlight-blue);
 	}
 
-	.technologies-subtitle {
-		font-family: var(--font-mono);
-		font-size: clamp(0.8rem, 3.2vw, 0.95rem);
-		letter-spacing: 0.04em;
-		color: var(--text-secondary);
-		max-width: 60ch;
-		margin: 0 auto;
-	}
-
 	.skills-grid-tech {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-		gap: 1.2rem;
-		margin-top: 2.5rem;
+		grid-template-columns: 1fr;
+		gap: var(--grid-gap);
 	}
 
 	@media (min-width: 768px) {
 		.skills-grid-tech {
-			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-			gap: 1.5rem;
-			margin-top: 3rem;
+			grid-template-columns: repeat(3, 1fr);
 		}
 	}
 
-	.skills-grid-tech .skill-category-card:nth-child(2) {
-		--reveal-delay: 0.15s;
-	}
-	.skills-grid-tech .skill-category-card:nth-child(3) {
-		--reveal-delay: 0.3s;
-	}
-
 	.skill-category-card {
-		padding: 1.5rem 1.2rem;
+		padding: 1.5rem 1.4rem;
 	}
 
 	@media (min-width: 768px) {
 		.skill-category-card {
-			padding: 1.8rem 1.5rem;
+			padding: 1.75rem 1.6rem;
 		}
 	}
 
 	.skill-category-card h3 {
 		font-family: var(--font-mono);
 		font-weight: 500;
-		font-size: clamp(0.95rem, 2vw, 1.05rem);
+		font-size: 1.05rem;
 		color: var(--text-highlight-blue);
-		margin-bottom: 1rem;
+		margin-bottom: 1.1rem;
 		letter-spacing: 0.04em;
 		line-height: 1.3;
-	}
-
-	@media (min-width: 768px) {
-		.skill-category-card h3 {
-			font-size: 1.05rem;
-			margin-bottom: 1.2rem;
-		}
 	}
 
 	.skill-category-card ul {
@@ -1098,18 +923,10 @@ const jsonLd = {
 		font-family: var(--font-mono);
 		font-size: clamp(0.78rem, 2.8vw, 0.92rem);
 		color: var(--text-secondary);
-		margin-bottom: 0.5rem;
+		margin-bottom: 0.55rem;
 		line-height: 1.55;
 		padding-left: 1.2em;
 		position: relative;
-	}
-
-	@media (min-width: 768px) {
-		.skill-category-card li {
-			font-size: clamp(0.8rem, 1.2vw, 0.92rem);
-			margin-bottom: 0.6rem;
-			line-height: 1.6;
-		}
 	}
 
 	.skill-category-card li::before {
@@ -1122,59 +939,25 @@ const jsonLd = {
 	}
 
 	/* --- Experience & Education --- */
-	#experience-education {
-		--section-bg: var(--bg-main);
-	}
-
-	.experience-education-title {
-		font-family: var(--font-display);
-		font-size: clamp(2.5rem, 8vw, 5.5rem);
-		font-weight: 400;
-		color: var(--text-primary);
-		margin-bottom: 3rem;
-		line-height: 1;
-		text-transform: uppercase;
-		white-space: normal;
-		word-break: break-word;
-		text-align: center;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-	}
-
-	@media (min-width: 768px) {
-		.experience-education-title {
-			font-size: clamp(3rem, 7vw, 5.5rem);
-			margin-bottom: 4rem;
-			text-align: left;
-			justify-content: flex-start;
-		}
-	}
-
 	.experience-education-grid {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: 2rem;
-		max-width: 800px;
-		margin: 0 auto;
-		text-align: left;
+		gap: var(--grid-gap);
 	}
 
 	@media (min-width: 800px) {
 		.experience-education-grid {
 			grid-template-columns: 1fr 1fr;
-			gap: 2.5rem;
-			max-width: 1100px;
 		}
 	}
 
 	.experience-item {
-		padding: 1.5rem;
+		padding: 1.5rem 1.4rem;
 	}
 
 	@media (min-width: 768px) {
 		.experience-item {
-			padding: 2rem;
+			padding: 1.75rem 1.6rem;
 		}
 	}
 
@@ -1214,7 +997,6 @@ const jsonLd = {
 		font-size: clamp(0.88rem, 1.6vw, 0.95rem);
 		line-height: 1.55;
 		color: var(--text-secondary);
-		margin-bottom: 0.5rem;
 		padding-left: 1.2rem;
 	}
 
@@ -1228,124 +1010,95 @@ const jsonLd = {
 	}
 
 	/* --- Projects & Ecosystem --- */
-	#projects {
-		--section-bg: var(--bg-main);
-		min-height: 0;
-		padding-top: 8vh;
-		padding-bottom: 8vh;
-		justify-content: flex-start;
-	}
-
-	.projects-wrapper {
-		width: 100%;
-		max-width: 1100px;
-		margin: 0 auto;
-	}
-
-	.projects-title {
-		font-family: var(--font-display);
-		font-size: clamp(2.2rem, 7vw, 4.2rem);
-		font-weight: 400;
-		color: var(--text-primary);
-		margin-bottom: 1.6rem;
-		line-height: 1;
-		text-transform: uppercase;
-		white-space: normal;
-		word-break: normal;
-		text-align: center;
-	}
-
-	.projects-title span {
-		display: block;
-	}
-
-	@media (min-width: 768px) {
-		.projects-title {
-			font-size: clamp(2.6rem, 5.5vw, 4.2rem);
-			margin-bottom: 1.85rem;
-			text-align: left;
-		}
-	}
-
 	.project-card {
 		display: flex;
-		flex-direction: column;
+		align-items: center;
+		gap: 1.1rem;
+		padding: 1.25rem 1.4rem;
 		text-decoration: none;
 		color: inherit;
+		text-align: left;
 	}
 
 	.project-card.is-featured {
-		margin-bottom: 1rem;
+		margin-bottom: var(--grid-gap);
+		padding: 1.5rem 1.6rem;
+		gap: 1.4rem;
 	}
 
 	@media (min-width: 768px) {
-		.project-card.is-featured {
-			flex-direction: row;
-			align-items: center;
-			gap: 1.4rem;
-			padding: 1.25rem 1.6rem;
+		.project-card.is-featured .project-symbol {
+			width: 56px;
+			height: 56px;
+			border-radius: 12px;
+		}
+
+		.project-card.is-featured .project-symbol :global(svg) {
+			width: 26px;
+			height: 26px;
+		}
+	}
+
+	.project-arrow {
+		display: none;
+		margin-left: auto;
+		font-family: var(--font-mono);
+		font-size: 1.6rem;
+		color: var(--text-secondary);
+		opacity: 0.6;
+		transition:
+			color 0.15s ease,
+			opacity 0.15s ease,
+			transform 0.2s ease;
+	}
+
+	.project-card.is-featured::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		background: radial-gradient(
+			60% 120% at 100% 50%,
+			color-mix(in srgb, var(--text-highlight-blue) 9%, transparent),
+			transparent 70%
+		);
+	}
+
+	@media (min-width: 768px) {
+		.project-arrow {
+			display: block;
+			padding-right: 0.5rem;
+		}
+
+		.project-card.is-featured:hover .project-arrow {
+			color: var(--text-primary);
+			opacity: 1;
+			transform: translate(2px, -2px);
+		}
+
+		.project-card.is-featured .project-description {
+			max-width: 72ch;
 		}
 	}
 
 	.project-grid {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: 0.9rem;
+		gap: var(--grid-gap);
 	}
 
-	@media (min-width: 768px) {
+	@media (min-width: 640px) {
 		.project-grid {
-			grid-template-columns: repeat(3, 1fr);
-			gap: 1rem;
+			grid-template-columns: 1fr 1fr;
 		}
-	}
-
-	.project-symbol {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 1.15rem 1.2rem 0.2rem;
-		color: color-mix(in srgb, var(--text-primary) 72%, var(--text-secondary));
-	}
-
-	@media (min-width: 768px) {
-		.project-card.is-featured .project-symbol {
-			padding: 0;
-			flex-shrink: 0;
-			width: 56px;
-		}
-	}
-
-	.project-symbol :global(svg) {
-		width: 22px;
-		height: 22px;
-		display: block;
-	}
-
-	.project-card.is-featured .project-symbol :global(svg) {
-		width: 26px;
-		height: 26px;
 	}
 
 	.project-copy {
-		padding: 0.65rem 1.2rem 1.15rem;
 		display: flex;
 		flex-direction: column;
-		justify-content: flex-start;
 		gap: 0.3rem;
-		text-align: center;
-	}
-
-	@media (min-width: 768px) {
-		.project-card.is-featured .project-copy {
-			padding: 0;
-			gap: 0.28rem;
-			text-align: left;
-		}
-
-		.project-card:not(.is-featured) .project-copy {
-			padding: 0.55rem 1.15rem 1.1rem;
-		}
+		min-width: 0;
 	}
 
 	.project-kicker {
@@ -1382,14 +1135,8 @@ const jsonLd = {
 		font-size: 0.88rem;
 		line-height: 1.55;
 		color: var(--text-secondary);
-		margin: 0 auto;
 		max-width: 62ch;
-	}
-
-	@media (min-width: 768px) {
-		.project-card.is-featured .project-description {
-			margin: 0;
-		}
+		margin: 0;
 	}
 
 	.project-url {
@@ -1400,94 +1147,32 @@ const jsonLd = {
 	}
 
 	/* --- Contact --- */
-	#contact {
-		--section-bg: var(--bg-main);
-		text-align: center;
-		min-height: 0;
-		padding-top: 10vh;
-		padding-bottom: 10vh;
+	.contact-layout {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--grid-gap);
+		align-items: start;
 	}
 
-	.contact-heading {
-		font-family: var(--font-display);
-		font-size: clamp(2.2rem, 7vw, 5.5rem);
-		font-weight: 400;
-		color: var(--text-primary);
-		margin-bottom: 1.5rem;
-		line-height: 1.1;
-	}
-
-	.contact-subheading {
-		font-family: var(--font-mono);
-		font-size: clamp(0.85rem, 3.4vw, 1.05rem);
-		letter-spacing: 0.03em;
-		color: var(--text-secondary);
-		max-width: 600px;
-		margin: 0 auto 2.5rem auto;
-	}
-
-	@media (min-width: 768px) {
-		.contact-subheading {
-			margin: 0 auto 3rem auto;
+	@media (min-width: 860px) {
+		.contact-layout {
+			grid-template-columns: 1fr 1fr;
 		}
 	}
 
 	.contact-bento {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1rem;
-		width: 100%;
-		max-width: 820px;
-		margin: 0 auto;
-		text-align: left;
-	}
-
-	@media (min-width: 640px) {
-		.contact-bento {
-			grid-template-columns: 1fr 1fr;
-			gap: 1.1rem;
-		}
-
-		.contact-tile.is-wide {
-			grid-column: 1 / -1;
-		}
+		display: flex;
+		flex-direction: column;
+		gap: var(--grid-gap);
 	}
 
 	.contact-tile {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		padding: 1.35rem 1.4rem;
+		gap: 1.1rem;
+		padding: 1.25rem 1.4rem;
 		text-decoration: none;
 		color: inherit;
-	}
-
-	.contact-tile.is-wide {
-		padding: 1.6rem 1.55rem;
-	}
-
-	.contact-tile-icon {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 40px;
-		height: 40px;
-		flex-shrink: 0;
-		color: var(--text-secondary);
-		border: 1px solid var(--border-subtle);
-		border-radius: 10px;
-		background: color-mix(in srgb, var(--text-primary) 3%, transparent);
-	}
-
-	.contact-tile:hover .contact-tile-icon {
-		color: var(--text-primary);
-		border-color: var(--border-hover);
-	}
-
-	.contact-tile-icon :global(svg) {
-		width: 18px;
-		height: 18px;
-		display: block;
 	}
 
 	.contact-tile-copy {
@@ -1501,7 +1186,7 @@ const jsonLd = {
 	.contact-tile-copy h3 {
 		font-family: var(--font-body);
 		font-weight: 600;
-		font-size: 0.95rem;
+		font-size: 1.05rem;
 		letter-spacing: -0.025em;
 		line-height: 1.2;
 		color: var(--text-primary);
@@ -1572,42 +1257,6 @@ const jsonLd = {
 
 		.atmosphere-sweep {
 			display: none;
-		}
-	}
-
-	/* --- Footer --- */
-	.site-footer {
-		padding: 2.5rem 5vw;
-		text-align: center;
-		font-size: 0.8rem;
-		font-family: var(--font-mono);
-		letter-spacing: 0.03em;
-		color: var(--text-secondary);
-		opacity: 0.8;
-		background: transparent;
-		position: relative;
-	}
-
-	@media (min-width: 768px) {
-		.site-footer {
-			padding: 3.5rem 5vw;
-			font-size: 0.9rem;
-		}
-	}
-
-	.site-footer::before {
-		content: '';
-		display: block;
-		width: 50px;
-		height: 1px;
-		background-color: var(--accent-line-code);
-		margin: 0 auto 1.5rem auto;
-		opacity: 0.7;
-	}
-
-	@media (min-width: 768px) {
-		.site-footer::before {
-			margin: 0 auto 2rem auto;
 		}
 	}
 </style>

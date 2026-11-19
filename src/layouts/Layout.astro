@@ -5,12 +5,19 @@ import Analytics from '@vercel/analytics/astro';
 interface Props {
 	title?: string;
 	description?: string;
+	type?: 'website' | 'article';
 }
+
+const SITE_URL = 'https://www.janrosell.com';
 
 const {
 	title = 'Jan Rosell - AI Systems & Solutions Engineer | Co-founder & CTO',
 	description = 'Personal portfolio of Jan Rosell, AI Systems & Solutions Engineer at Dot Consulting, Co-founder & CTO at Express My Health. Discover my projects, experience, and skills in TypeScript, Node.js, and Data/AI.',
+	type = 'website',
 } = Astro.props;
+
+const canonicalUrl = SITE_URL + Astro.url.pathname.replace(/(.)\/$/, '$1');
+const imageUrl = `${SITE_URL}/image.png`;
 ---
 
 <!doctype html>
@@ -23,8 +30,15 @@ const {
 		<meta name="description" content={description} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:type" content="website" />
-		<meta property="og:image" content="/image.png" />
+		<meta property="og:type" content={type} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:site_name" content="Jan Rosell" />
+		<meta property="og:image" content={imageUrl} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+		<link rel="canonical" href={canonicalUrl} />
 		<meta name="generator" content={Astro.generator} />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,13 +61,6 @@ const {
 			}
 			gtag('js', new Date());
 			gtag('config', 'G-CRGV1425LM');
-		</script>
-
-		<script is:inline>
-			(function () {
-				var stored = localStorage.getItem('theme');
-				if (stored === 'light') document.documentElement.classList.remove('dark-theme');
-			})();
 		</script>
 	</head>
 	<body>
@@ -179,18 +186,6 @@ const {
 		</script>
 
 		<script>
-			function applyTheme(theme: 'light' | 'dark') {
-				document.documentElement.classList.toggle('dark-theme', theme === 'dark');
-				localStorage.setItem('theme', theme);
-			}
-
-			document.querySelectorAll('.theme-toggle').forEach((btn) => {
-				btn.addEventListener('click', () => {
-					const isDark = document.documentElement.classList.contains('dark-theme');
-					applyTheme(isDark ? 'light' : 'dark');
-				});
-			});
-
 			const revealTargets = document.querySelectorAll('.reveal-on-scroll');
 			if (revealTargets.length) {
 				const observer = new IntersectionObserver(

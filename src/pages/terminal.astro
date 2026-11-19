@@ -27,7 +27,7 @@ const terminalData = {
 	description="Explore my skills, experience, and projects through this interactive terminal. A unique feature of Jan Rosell's portfolio, built with Astro."
 >
 	<div class="terminal-page-wrapper">
-		<PageNav items={['home', 'theme', 'blog']} />
+		<PageNav items={['home', 'blog']} />
 
 		<div class="terminal-page-container">
 			<div class="terminal-window">
@@ -392,18 +392,6 @@ Complementary Studies:
 		color: var(--local-text-terminal-primary);
 		border: 1px solid var(--local-border-terminal);
 
-		--local-bg-terminal-window: #ffffff;
-		--local-text-terminal-primary: #18181b;
-		--local-text-terminal-prompt: var(--text-highlight-blue);
-		--local-text-terminal-link: var(--text-highlight-blue);
-		--local-text-terminal-link-hover: #0369a1;
-		--local-border-terminal: #eaeaea;
-		--local-titlebar-bg: #f4f4f5;
-		--local-titlebar-text: #52525b;
-		--local-help-intro-text: var(--text-secondary);
-	}
-
-	:global(html.dark-theme) .terminal-window {
 		--local-bg-terminal-window: #111113;
 		--local-text-terminal-primary: #00ff41;
 		--local-text-terminal-prompt: var(--text-highlight-blue);
