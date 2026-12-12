@@ -19,7 +19,8 @@ const { src, alt = 'Jan Rosell' } = Astro.props;
 	// Reveal-trail tuning
 	const GRID = 72; // trail mask resolution (cells per side)
 	const BRUSH = 0.075; // brush radius, as a fraction of the portrait size
-	const DECAY = 0.985; // per-frame (60fps) retention: the trail lingers ~2s
+	const DECAY = 0.99; // per-frame (60fps) retention: dots take a bit longer to come back
+const TAP_RADIUS = 2.4; // touch: a tap opens a clearing this many brush radii wide
 
 	// One automatic sweep over the face when the portrait first comes into view:
 	// hints the interaction on desktop and is the main effect on touch devices
@@ -173,8 +174,8 @@ const { src, alt = 'Jan Rosell' } = Astro.props;
 			pctx!.globalCompositeOperation = 'source-over';
 		}
 
-		function stamp(x: number, y: number) {
-			const r = BRUSH * GRID;
+		function stamp(x: number, y: number, radius = BRUSH, strength = 0.4) {
+			const r = radius * GRID;
 			const cx = (x / size) * GRID;
 			const cy = (y / size) * GRID;
 			const x0 = Math.max(0, Math.floor(cx - r));
@@ -187,7 +188,7 @@ const { src, alt = 'Jan Rosell' } = Astro.props;
 					if (d >= 1) continue;
 					const i = gy * GRID + gx;
 					// Soft brush: strong core, feathered edge; builds up with repeated passes
-					mask[i] = Math.min(1, mask[i] + (1 - smoothstep(0, 1, d)) * 0.4);
+					mask[i] = Math.min(1, mask[i] + (1 - smoothstep(0, 1, d)) * strength);
 				}
 			}
 		}
@@ -268,7 +269,10 @@ const { src, alt = 'Jan Rosell' } = Astro.props;
 			autoRaf = requestAnimationFrame(step);
 		}
 
+		// Mouse / pen: paint a trail while hovering. Touch: a tap opens a clearing
+		// (dragging is left to the browser so the page can still scroll)
 		root.addEventListener('pointerenter', (e) => {
+			if (e.pointerType === 'touch') return;
 			takeOver();
 			const p = toLocal(e);
 			last = null;
@@ -278,9 +282,15 @@ const { src, alt = 'Jan Rosell' } = Astro.props;
 			takeOver();
 			const p = toLocal(e);
 			last = null;
+			if (e.pointerType === 'touch') {
+				stamp(p.x, p.y, BRUSH * TAP_RADIUS, 1);
+				kick();
+				return;
+			}
 			paintTo(p.x, p.y);
 		});
 		root.addEventListener('pointermove', (e) => {
+			if (e.pointerType === 'touch') return;
 			takeOver();
 			const p = toLocal(e);
 			paintTo(p.x, p.y);
@@ -326,6 +336,9 @@ const { src, alt = 'Jan Rosell' } = Astro.props;
 		aspect-ratio: 1;
 		margin: 0;
 		isolation: isolate;
+		/* Scrolling over the photo stays native; taps are handled in JS */
+		touch-action: pan-y pinch-zoom;
+		-webkit-tap-highlight-color: transparent;
 	}
 
 	@media (min-width: 900px) {
