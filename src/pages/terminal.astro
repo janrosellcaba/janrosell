@@ -13,7 +13,7 @@ const terminalData = {
 		currentJobs
 			.map((item) => `- ${item.role} at ${item.organization} (${item.dateRange})\n  ${item.details[0] ?? ''}`)
 			.join('\n\n') +
-		`\n\nFor more detailed experience, please see my LinkedIn profile (type 'linkedin') or my CV (type 'cv').`,
+		`\n\nFor more detailed experience, please see my LinkedIn profile (type 'linkedin').`,
 	skills: home.technologies.categories.flatMap((cat) => cat.skills),
 	projects: currentJobs.map((item) => ({
 		name: item.organization,
@@ -193,9 +193,10 @@ Complementary Studies:
 		education: () => showEducationDetails(),
 		job: terminalData.job,
 		experience: () => showExperienceSummary(),
-		cv: () => ({ type: 'link', url: 'src/assets/Jan_Rosell_CV.pdf', text: 'Download CV (PDF)' }),
+		cv: () =>
+			"No PDF CV hosted here right now. Type 'linkedin' for the full profile, or 'experience' / 'resume' for a summary.",
 		resume:
-			'AI Systems & Solutions Engineer at Dot Consulting and Co-founder & CTO at Express My Health. Full-stack background, a focus on AI systems, and a habit of shipping. For more details, type \'cv\' or \'experience\'.',
+			'AI Systems & Solutions Engineer at Dot Consulting and Co-founder & CTO at Express My Health. Full-stack background, a focus on AI systems, and a habit of shipping. For more details, type \'experience\' or \'linkedin\'.',
 		linkedin: () => ({ type: 'link', url: 'https://www.linkedin.com/in/janrosell/', text: 'linkedin.com/in/janrosell' }),
 		github: () => ({ type: 'link', url: 'https://github.com/janrosellcaba', text: 'github.com/janrosellcaba' }),
 		skills: () => showSkillsList(),

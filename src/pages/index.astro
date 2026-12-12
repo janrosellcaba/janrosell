@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContactForm from '../components/ContactForm.astro';
+import Portrait from '../components/Portrait.astro';
 import { getHome, getExperience } from '../lib/keystatic';
 
 const home = await getHome();
@@ -175,12 +176,17 @@ const jsonLd = {
 		<section class="content-section" id="about-me">
 			<div class="section-inner">
 				<h2 class="section-title about-title reveal-on-scroll">{home.about.heading}</h2>
-				<div class="about-me-text reveal-on-scroll">
-					<p set:html={home.about.paragraph1} />
-					<p>
-						<Fragment set:html={home.about.paragraph2} />
-						<span class="comentari-estilitzat">{home.about.paragraph2Comment}</span>
-					</p>
+				<div class="about-layout">
+					<div class="about-me-text reveal-on-scroll">
+						<p set:html={home.about.paragraph1} />
+						<p>
+							<Fragment set:html={home.about.paragraph2} />
+							<span class="comentari-estilitzat">{home.about.paragraph2Comment}</span>
+						</p>
+					</div>
+					<div class="about-portrait">
+						<Portrait src="/jan-rosell-cutout.png" alt="Jan Rosell" />
+					</div>
 				</div>
 			</div>
 		</section>
@@ -296,7 +302,7 @@ const jsonLd = {
 						}
 					</div>
 
-					<ContactForm email={home.contact.email} />
+					<ContactForm />
 				</div>
 			</div>
 		</section>
@@ -829,6 +835,29 @@ const jsonLd = {
 	.about-title::after {
 		content: ';';
 		color: var(--text-highlight-blue);
+	}
+
+	.about-layout {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
+
+	.about-portrait {
+		display: flex;
+		justify-content: center;
+	}
+
+	@media (min-width: 900px) {
+		.about-layout {
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: clamp(2rem, 4vw, 4rem);
+			align-items: center;
+		}
+
+		.about-portrait {
+			justify-content: flex-end;
+		}
 	}
 
 	.about-me-text {

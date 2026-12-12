@@ -1,11 +1,3 @@
----
-interface Props {
-	email: string;
-}
-
-const { email } = Astro.props;
----
-
 <form class="contact-form surface-card reveal-on-scroll" id="contactForm" novalidate>
 	<p class="contact-form-or">
 		or send a message
@@ -19,7 +11,7 @@ const { email } = Astro.props;
 
 	<div class="form-field">
 		<label for="contact-email">Email</label>
-		<input type="email" id="contact-email" name="email" required autocomplete="email" placeholder={email} />
+		<input type="email" id="contact-email" name="email" required autocomplete="email" placeholder="Your email" />
 	</div>
 
 	<div class="form-field">

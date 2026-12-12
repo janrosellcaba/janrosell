@@ -100,13 +100,6 @@ body {
 
 a {
 	color: inherit;
-	cursor: pointer;
-}
-
-button,
-summary,
-[role='button'] {
-	cursor: pointer;
 }
 
 :focus-visible {
